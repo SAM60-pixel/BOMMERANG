@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +14,311 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css" />
+  <style>
+:root {
+  --teal: #0f766e;
+  --teal-600: #0d9488;
+  --teal-50: #f0fdfa;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --lost: #e11d48;
+  --lost-bg: #fff1f2;
+  --found: #059669;
+  --found-bg: #ecfdf5;
+  --returned: #6366f1;
+  --returned-bg: #eef2ff;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.06);
+  --shadow-lg: 0 20px 50px rgba(15,23,42,.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .brand-text { font-family: "Outfit", "DM Sans", sans-serif; line-height: 1.15; }
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.hidden { display: none !important; }
+
+.container { width: min(1140px, 100% - 40px); margin-inline: auto; }
+section { scroll-margin-top: 80px; }
+.card { scroll-margin-top: 90px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid transparent; border-radius: 999px;
+  padding: 10px 18px; font-weight: 600; font-size: .95rem;
+  cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s, border-color .15s;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn:focus-visible, .seg:focus-visible, .icon-btn:focus-visible { outline: 3px solid rgba(13,148,136,.35); outline-offset: 2px; }
+.btn-primary { background: var(--teal); color: #fff; box-shadow: 0 6px 16px rgba(15,118,110,.25); }
+.btn-primary:hover { background: var(--teal-600); }
+.btn-ghost { background: #fff; border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: #cbd5e1; }
+.btn-success { background: var(--found); color: #fff; }
+.btn-success:hover { background: #047857; }
+.btn-sm { padding: 7px 14px; font-size: .85rem; }
+.btn-lg { padding: 14px 26px; font-size: 1.02rem; }
+.btn-icon { font-size: 1.1em; line-height: 1; }
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line);
+  background: #fff; cursor: pointer; font-size: 1rem; flex-shrink: 0;
+}
+.icon-btn:hover { background: var(--bg); }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.85); backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-mark {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
+  background: linear-gradient(135deg, var(--teal), #14b8a6); color: #fff; font-weight: 800; font-size: 1.1rem;
+}
+.brand-text { font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.search-wrap { position: relative; }
+.search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search-wrap input {
+  width: 260px; padding: 10px 14px 10px 40px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg); outline: none; transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.search-wrap input:focus { border-color: var(--teal-600); background: #fff; box-shadow: 0 0 0 4px rgba(13,148,136,.12); }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 72px 0 80px;
+  background:
+    radial-gradient(900px 400px at 85% 10%, rgba(20,184,166,.14), transparent 60%),
+    radial-gradient(700px 400px at 0% 100%, rgba(99,102,241,.08), transparent 60%),
+    #fff;
+  border-bottom: 1px solid var(--line);
+}
+.hero-inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.eyebrow { font-size: .78rem; font-weight: 700; letter-spacing: .14em; color: var(--teal); margin-bottom: 14px; }
+.hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.1rem); font-weight: 800; letter-spacing: -.035em; margin-bottom: 20px; }
+.gradient-text {
+  background: linear-gradient(90deg, var(--teal), #14b8a6 50%, #6366f1);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 540px; margin-bottom: 30px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+.hero-stats { display: flex; gap: 14px; flex-wrap: wrap; }
+.stat {
+  display: flex; flex-direction: column; min-width: 110px; padding: 14px 18px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+}
+.stat-num { font-family: "Outfit", sans-serif; font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+.stat-label { font-size: .85rem; color: var(--muted); }
+
+.hero-visual {
+  position: relative; min-height: 380px; border-radius: 28px; overflow: hidden;
+  background: linear-gradient(160deg, #0f766e, #134e4a);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px;
+  box-shadow: var(--shadow-lg);
+}
+.visual-label { position: absolute; top: 22px; left: 0; right: 0; text-align: center; font-size: .7rem; letter-spacing: .18em; font-weight: 700; color: rgba(255,255,255,.65); }
+.visual-symbol { position: absolute; font-size: 15rem; color: rgba(255,255,255,.06); line-height: 1; bottom: -30px; right: -10px; pointer-events: none; }
+.orb { position: absolute; border-radius: 50%; filter: blur(40px); pointer-events: none; }
+.orb-1 { width: 220px; height: 220px; background: rgba(45,212,191,.5); top: -60px; left: -50px; }
+.orb-2 { width: 200px; height: 200px; background: rgba(129,140,248,.45); bottom: -60px; right: -40px; }
+.hero-card {
+  position: relative; z-index: 1; width: min(280px, 100%);
+  background: rgba(255,255,255,.96); border-radius: 16px; padding: 16px 18px; box-shadow: 0 14px 30px rgba(0,0,0,.22);
+}
+.hero-card:not(.delay) { margin-right: 40px; }
+.hero-card.delay { margin-left: 40px; }
+.floating { animation: float 5s ease-in-out infinite; }
+.floating.delay { animation-delay: -2.5s; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.mini-badge { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+.mini-title { font-weight: 700; font-family: "Outfit", sans-serif; }
+.mini-meta { font-size: .82rem; color: var(--muted); }
+
+/* ---------- Badges ---------- */
+.mini-badge.lost, .badge.lost { background: var(--lost-bg); color: var(--lost); }
+.mini-badge.found, .badge.found { background: var(--found-bg); color: var(--found); }
+.badge.returned { background: var(--returned-bg); color: var(--returned); }
+
+/* ---------- How it works ---------- */
+.how { padding: 80px 0; }
+.section-title { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -.025em; margin-bottom: 8px; }
+.how .section-title { text-align: center; margin-bottom: 40px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+.step-num {
+  width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+  background: var(--teal-50); color: var(--teal); font-family: "Outfit", sans-serif; font-weight: 800; font-size: 1.15rem; margin-bottom: 16px;
+}
+.step h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.step p { color: var(--muted); font-size: .95rem; }
+
+/* ---------- Board ---------- */
+.board { padding: 72px 0 90px; background: #fff; border-top: 1px solid var(--line); }
+.board-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 26px; }
+.board-note { color: var(--muted); }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.segmented { display: inline-flex; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+.seg { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: .9rem; color: var(--muted); cursor: pointer; transition: background .15s, color .15s; }
+.seg:hover { color: var(--ink); }
+.seg.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(15,23,42,.12); }
+#categoryFilter, .form-group input, .form-group select, .form-group textarea {
+  border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 10px 14px; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+#categoryFilter { border-radius: 999px; cursor: pointer; }
+#categoryFilter:focus, .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--teal-600); box-shadow: 0 0 0 4px rgba(13,148,136,.12);
+}
+
+.match-banner {
+  display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; margin-bottom: 22px;
+  border-radius: 14px; background: linear-gradient(90deg, var(--teal-50), #eef2ff); border: 1px solid #99f6e4;
+}
+.match-banner .mb-icon { font-size: 1.4rem; }
+.match-banner strong { display: block; }
+.match-banner .mb-close { margin-left: auto; border: 0; background: none; cursor: pointer; color: var(--muted); font-size: 1rem; }
+.match-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.match-links button { border: 1px solid #99f6e4; background: #fff; border-radius: 999px; padding: 3px 12px; font-size: .85rem; cursor: pointer; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(15,23,42,.12); }
+.card.is-returned { opacity: .8; }
+.card.highlight { animation: pulse 1.6s ease 2; }
+@keyframes pulse { 0%,100% { box-shadow: var(--shadow); } 50% { box-shadow: 0 0 0 4px rgba(13,148,136,.4); } }
+.card-media { position: relative; aspect-ratio: 16/10; background: var(--bg); display: grid; place-items: center; font-size: 3.2rem; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; }
+.card-media.lost-bg { background: linear-gradient(135deg, #fff1f2, #ffe4e6); }
+.card-media.found-bg { background: linear-gradient(135deg, #ecfdf5, #d1fae5); }
+.card-media.returned-bg { background: linear-gradient(135deg, #eef2ff, #e0e7ff); }
+.badge { position: absolute; top: 12px; left: 12px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; }
+.card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card-cat { font-size: .75rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: .08em; }
+.card-title { font-size: 1.12rem; font-weight: 700; }
+.card-meta { font-size: .85rem; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
+.card-desc { font-size: .9rem; color: #334155; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; flex-wrap: wrap; }
+.sample-tag { font-size: .7rem; color: var(--muted); border: 1px dashed var(--line); padding: 1px 8px; border-radius: 999px; align-self: flex-start; }
+
+.empty { text-align: center; padding: 60px 20px; }
+.empty-icon { font-size: 3rem; margin-bottom: 10px; }
+.empty h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.empty p { color: var(--muted); margin-bottom: 18px; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: #0f172a; color: #cbd5e1; padding: 40px 0; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.footer-brand { display: flex; align-items: center; gap: 10px; font-family: "Outfit", sans-serif; font-weight: 700; font-size: 1.15rem; color: #fff; }
+.footer-note, .footer-copy { font-size: .88rem; color: #94a3b8; }
+
+/* ---------- Modals ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 100; background: rgba(15,23,42,.55); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s;
+}
+.modal-overlay.open { opacity: 1; visibility: visible; }
+.modal {
+  width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto;
+  background: #fff; border-radius: 22px; padding: 26px; box-shadow: var(--shadow-lg);
+  transform: translateY(16px) scale(.98); transition: transform .2s;
+}
+.modal-overlay.open .modal { transform: none; }
+.modal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.modal-top h2 { font-size: 1.45rem; }
+.type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+.type-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+.type-toggle label {
+  text-align: center; padding: 12px; border-radius: 12px; border: 2px solid var(--line);
+  font-weight: 600; cursor: pointer; transition: all .15s;
+}
+.type-toggle input:focus-visible + label { outline: 3px solid rgba(13,148,136,.35); outline-offset: 2px; }
+#typeLost:checked + label { border-color: var(--lost); background: var(--lost-bg); color: var(--lost); }
+#typeFound:checked + label { border-color: var(--found); background: var(--found-bg); color: var(--found); }
+.form-row.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.form-group label { font-weight: 600; font-size: .9rem; }
+.form-group textarea { min-height: 96px; resize: vertical; }
+.optional { font-weight: 400; color: var(--muted); font-size: .85em; }
+.photo-drop { position: relative; border: 2px dashed var(--line); border-radius: 14px; overflow: hidden; transition: border-color .15s; }
+.photo-drop:hover { border-color: var(--teal-600); }
+.photo-drop input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.photo-placeholder { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 22px; color: var(--muted); font-size: .9rem; }
+.photo-placeholder span:first-child { font-size: 1.6rem; }
+.photo-preview { position: relative; z-index: 2; }
+.photo-preview img { width: 100%; max-height: 220px; object-fit: cover; }
+.photo-remove { position: absolute; top: 10px; right: 10px; border: 0; background: rgba(15,23,42,.75); color: #fff; padding: 5px 12px; border-radius: 999px; cursor: pointer; font-size: .82rem; }
+.privacy-note { font-size: .82rem; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.sticky-actions { position: sticky; bottom: -26px; background: #fff; padding: 14px 0 0; margin-top: 10px; border-top: 1px solid var(--line); }
+.claim-summary { display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); margin-bottom: 16px; }
+.claim-summary .cs-icon { font-size: 1.8rem; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 10px; background: #fff; overflow: hidden; flex-shrink: 0; }
+.claim-summary .cs-icon img { width: 100%; height: 100%; object-fit: cover; }
+.claim-summary strong { display: block; }
+.claim-summary span { font-size: .85rem; color: var(--muted); }
+.msg { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.msg-head { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; margin-bottom: 4px; }
+.msg-head span { color: var(--muted); }
+.msg p { font-size: .93rem; white-space: pre-wrap; word-break: break-word; }
+.no-msgs { text-align: center; color: var(--muted); padding: 24px 10px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 200;
+  background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 500;
+  box-shadow: var(--shadow-lg); animation: toastIn .25s ease; max-width: calc(100% - 40px); text-align: center;
+}
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 320px; }
+  .steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .header-row { flex-wrap: wrap; }
+  .header-actions { width: 100%; }
+  .search-wrap { flex: 1; }
+  .search-wrap input { width: 100%; }
+  .hero { padding: 48px 0 56px; }
+  .hero-stats { flex-wrap: nowrap; gap: 10px; }
+  .stat { flex: 1; min-width: 0; padding: 12px; }
+  .board-header { align-items: stretch; }
+  .toolbar { width: 100%; }
+  .segmented { width: 100%; overflow-x: auto; }
+  .seg { flex: 1; padding: 8px 10px; }
+  #categoryFilter { width: 100%; }
+  .form-row.two { grid-template-columns: 1fr; }
+  .modal { padding: 20px; border-radius: 18px; }
+  .sticky-actions { bottom: -20px; }
+  .hero-card:not(.delay), .hero-card.delay { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+  </style>
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪃</text></svg>" />
 </head>
@@ -740,7 +1043,420 @@
 
   <!-- JAVASCRIPT -->
 
-  <script src="js/app.js"></script>
+  <script>
+(function () {
+  "use strict";
+
+  var STORE_KEY = "boomerang.items.v1";
+  var CAT_ICON = {
+    "School supplies": "📚", "Bottles": "🧴", "Electronics": "🎧", "Keys": "🔑",
+    "Wallet / Bag": "👜", "Clothing": "🧥", "Documents": "🪪", "Jewelry": "💍",
+    "Pets": "🐾", "Other": "📦"
+  };
+
+  function daysAgo(n) {
+    var d = new Date(); d.setDate(d.getDate() - n);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function sampleItems() {
+    return [
+      { id: "s1", type: "lost", name: "Blue water bottle", category: "Bottles", date: daysAgo(1), location: "School library", desc: "Blue steel bottle with a white lid and a small dent near the bottom. Has a dinosaur sticker.", owner: "Aarav", photo: "", status: "active", sample: true, messages: [], created: Date.now() - 86400000 },
+      { id: "s2", type: "found", name: "Blue water bottle", category: "Bottles", date: daysAgo(0), location: "School library, near the entrance", desc: "Found a blue metal bottle with a sticker on it, left on the bench by the library doors.", owner: "Meera", photo: "", status: "active", sample: true, messages: [], created: Date.now() - 3600000 },
+      { id: "s3", type: "lost", name: "House keys on red keychain", category: "Keys", date: daysAgo(2), location: "Bus stop on Main Road", desc: "Two silver keys and one small brass key on a red rubber keychain.", owner: "Rohan", photo: "", status: "active", sample: true, messages: [], created: Date.now() - 2 * 86400000 },
+      { id: "s4", type: "found", name: "Black wireless earbuds", category: "Electronics", date: daysAgo(1), location: "Sports ground bleachers", desc: "Black earbuds in a matte black charging case. Handed to the sports office.", owner: "Priya", photo: "", status: "active", sample: true, messages: [], created: Date.now() - 86400000 },
+      { id: "s5", type: "found", name: "Grey hoodie", category: "Clothing", date: daysAgo(4), location: "Canteen", desc: "Grey zip-up hoodie, size M, with a small paint stain on the left sleeve.", owner: "Kabir", photo: "", status: "returned", sample: true, messages: [], created: Date.now() - 4 * 86400000 }
+    ];
+  }
+
+  // ---------- Storage ----------
+  var items = load();
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) { var parsed = JSON.parse(raw); if (Array.isArray(parsed)) return parsed; }
+    } catch (e) {}
+    return sampleItems();
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(items)); return true; }
+    catch (e) { toast("Couldn't save — browser storage is full. Try a smaller photo."); return false; }
+  }
+
+  // ---------- Helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T00:00:00");
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var diff = Math.round((today - d) / 86400000);
+    if (diff === 0) return "Today";
+    if (diff === 1) return "Yesterday";
+    if (diff > 1 && diff < 7) return diff + " days ago";
+    return d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  }
+  function fmtTime(ts) {
+    return new Date(ts).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+  function uid() { return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function findItem(id) { for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i]; return null; }
+
+  var toastTimer;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.remove("hidden");
+    t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 3200);
+  }
+
+  // ---------- Matching ----------
+  var STOP = ["the", "a", "an", "and", "of", "with", "on", "in", "at", "near", "my", "is", "it", "to", "for", "has", "small", "school"];
+  function words(s) {
+    return (s || "").toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && STOP.indexOf(w) === -1; });
+  }
+  function score(a, b) {
+    if (a.type === b.type || b.status === "returned" || a.id === b.id) return 0;
+    var s = 0;
+    if (a.category === b.category) s += 2;
+    var nA = words(a.name), nB = words(b.name);
+    nA.forEach(function (w) { if (nB.indexOf(w) !== -1) s += 2; });
+    var lA = words(a.location), lB = words(b.location);
+    lA.forEach(function (w) { if (lB.indexOf(w) !== -1) s += 1; });
+    var dA = words(a.desc), dB = words(b.desc), seen = {};
+    dA.forEach(function (w) { if (!seen[w] && dB.indexOf(w) !== -1) { s += 0.5; seen[w] = 1; } });
+    return s;
+  }
+  function matchesFor(item) {
+    return items
+      .map(function (o) { return { item: o, s: score(item, o) }; })
+      .filter(function (m) { return m.s >= 4; })
+      .sort(function (x, y) { return y.s - x.s; })
+      .slice(0, 3);
+  }
+
+  // ---------- State & rendering ----------
+  var state = { type: "all", category: "all", query: "" };
+
+  function renderStats() {
+    var active = 0, lost = 0, found = 0;
+    items.forEach(function (it) {
+      if (it.status === "returned") return;
+      active++;
+      if (it.type === "lost") lost++; else found++;
+    });
+    $("statActive").textContent = active;
+    $("statLost").textContent = lost;
+    $("statFound").textContent = found;
+  }
+
+  function visibleItems() {
+    var q = state.query.trim().toLowerCase();
+    return items.filter(function (it) {
+      if (state.type === "returned") { if (it.status !== "returned") return false; }
+      else {
+        if (it.status === "returned" && state.type !== "all") return false;
+        if (state.type !== "all" && it.type !== state.type) return false;
+      }
+      if (state.category !== "all" && it.category !== state.category) return false;
+      if (q) {
+        var hay = (it.name + " " + it.location + " " + it.desc + " " + it.category).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    }).sort(function (a, b) {
+      var ra = a.status === "returned" ? 1 : 0, rb = b.status === "returned" ? 1 : 0;
+      if (ra !== rb) return ra - rb;
+      return (b.created || 0) - (a.created || 0);
+    });
+  }
+
+  function cardHTML(it) {
+    var returned = it.status === "returned";
+    var kind = returned ? "returned" : it.type;
+    var label = returned ? "Returned" : (it.type === "lost" ? "Lost" : "Found");
+    var media = it.photo
+      ? '<img src="' + esc(it.photo) + '" alt="' + esc(it.name) + '" loading="lazy" />'
+      : '<span aria-hidden="true">' + (CAT_ICON[it.category] || "📦") + "</span>";
+    var n = (it.messages || []).length;
+    var actions = returned
+      ? '<button class="btn btn-ghost btn-sm" data-act="messages" data-id="' + esc(it.id) + '">View history' + (n ? " (" + n + ")" : "") + "</button>"
+      : '<button class="btn btn-primary btn-sm" data-act="claim" data-id="' + esc(it.id) + '">' + (it.type === "found" ? "This is mine" : "I found this") + "</button>" +
+        '<button class="btn btn-ghost btn-sm" data-act="messages" data-id="' + esc(it.id) + '">Messages' + (n ? " (" + n + ")" : "") + "</button>";
+
+    return '<article class="card' + (returned ? " is-returned" : "") + '" id="card-' + esc(it.id) + '">' +
+      '<div class="card-media ' + kind + '-bg">' + media + '<span class="badge ' + kind + '">' + label + "</span></div>" +
+      '<div class="card-body">' +
+        '<span class="card-cat">' + esc(it.category) + "</span>" +
+        '<h3 class="card-title">' + esc(it.name) + "</h3>" +
+        '<div class="card-meta"><span>📍 ' + esc(it.location) + "</span><span>🗓 " + esc(fmtDate(it.date)) + "</span></div>" +
+        '<p class="card-desc">' + esc(it.desc) + "</p>" +
+        (it.sample ? '<span class="sample-tag">Sample listing</span>' : "") +
+        '<div class="card-actions">' + actions + "</div>" +
+      "</div></article>";
+  }
+
+  function render() {
+    renderStats();
+    var list = visibleItems();
+    $("listings").innerHTML = list.map(cardHTML).join("");
+    $("emptyState").classList.toggle("hidden", list.length > 0);
+    var titles = { all: "Explore listings", lost: "Lost items", found: "Found items", returned: "Reunited items" };
+    $("boardTitle").textContent = titles[state.type];
+  }
+
+  // ---------- Match banner ----------
+  function showMatches(item) {
+    var banner = $("matchBanner");
+    var m = matchesFor(item);
+    if (!m.length) { banner.classList.add("hidden"); return; }
+    var links = m.map(function (x) {
+      return '<button type="button" data-jump="' + esc(x.item.id) + '">' + esc(x.item.name) + " · " + esc(x.item.location) + "</button>";
+    }).join("");
+    banner.innerHTML =
+      '<span class="mb-icon">✨</span><div><strong>Possible match' + (m.length > 1 ? "es" : "") + " found!</strong>" +
+      "We found " + m.length + " " + (item.type === "lost" ? "found" : "lost") + " listing" + (m.length > 1 ? "s" : "") +
+      " that " + (m.length > 1 ? "look" : "looks") + " similar to your “" + esc(item.name) + "”." +
+      '<div class="match-links">' + links + "</div></div>" +
+      '<button type="button" class="mb-close" aria-label="Dismiss">✕</button>';
+    banner.classList.remove("hidden");
+  }
+
+  $("matchBanner").addEventListener("click", function (e) {
+    var jump = e.target.closest("[data-jump]");
+    if (jump) {
+      state.type = "all"; state.category = "all"; state.query = "";
+      $("searchInput").value = ""; $("categoryFilter").value = "all"; setSeg("all");
+      render();
+      var card = $("card-" + jump.getAttribute("data-jump"));
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.remove("highlight"); void card.offsetWidth; card.classList.add("highlight");
+      }
+      return;
+    }
+    if (e.target.closest(".mb-close")) $("matchBanner").classList.add("hidden");
+  });
+
+  // ---------- Modals ----------
+  var lastFocus = null;
+  function openModal(id) {
+    lastFocus = document.activeElement;
+    var m = $(id);
+    m.classList.add("open");
+    document.body.style.overflow = "hidden";
+    var first = m.querySelector("input:not([type=radio]):not([type=file]), textarea, select");
+    setTimeout(function () { if (first) first.focus(); }, 60);
+  }
+  function closeModal(id) {
+    $(id).classList.remove("open");
+    if (!document.querySelector(".modal-overlay.open")) document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll(".modal-overlay").forEach(function (ov) {
+    ov.addEventListener("mousedown", function (e) { if (e.target === ov) closeModal(ov.id); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      var open = document.querySelector(".modal-overlay.open");
+      if (open) closeModal(open.id);
+    }
+  });
+
+  // ---------- Post item ----------
+  var photoData = "";
+
+  function openPost() {
+    $("postForm").reset();
+    clearPhoto();
+    var today = new Date().toISOString().slice(0, 10);
+    $("itemWhen").value = today;
+    $("itemWhen").max = today;
+    openModal("postModal");
+  }
+  ["postBtn", "heroPostBtn", "emptyPostBtn"].forEach(function (id) { $(id).addEventListener("click", openPost); });
+  $("cancelPost").addEventListener("click", function () { closeModal("postModal"); });
+  $("cancelPost2").addEventListener("click", function () { closeModal("postModal"); });
+
+  function clearPhoto() {
+    photoData = "";
+    $("itemPhoto").value = "";
+    $("previewImg").removeAttribute("src");
+    $("photoPreview").classList.add("hidden");
+    $("photoPlaceholder").classList.remove("hidden");
+  }
+  $("photoRemove").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); clearPhoto(); });
+
+  $("itemPhoto").addEventListener("change", function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { toast("Please choose an image file."); clearPhoto(); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        // Shrink the photo so it fits in browser storage
+        var max = 800, w = img.width, h = img.height;
+        if (w > max || h > max) { var r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        photoData = c.toDataURL("image/jpeg", 0.72);
+        $("previewImg").src = photoData;
+        $("photoPreview").classList.remove("hidden");
+        $("photoPlaceholder").classList.add("hidden");
+      };
+      img.onerror = function () { toast("That image couldn't be read."); clearPhoto(); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $("postForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var typeEl = document.querySelector('input[name="type"]:checked');
+    var item = {
+      id: uid(),
+      type: typeEl ? typeEl.value : "lost",
+      name: $("itemName").value.trim(),
+      category: $("itemCategory").value,
+      date: $("itemWhen").value,
+      location: $("itemWhere").value.trim(),
+      desc: $("itemDesc").value.trim(),
+      owner: $("contactName").value.trim(),
+      photo: photoData,
+      status: "active",
+      messages: [],
+      created: Date.now()
+    };
+    if (!item.name || !item.category || !item.date || !item.location || !item.desc || !item.owner) {
+      toast("Please fill in all required fields."); return;
+    }
+    items.unshift(item);
+    if (!save()) { items.shift(); return; }
+    closeModal("postModal");
+    state.type = "all"; state.category = "all"; state.query = "";
+    $("searchInput").value = ""; $("categoryFilter").value = "all"; setSeg("all");
+    render();
+    showMatches(item);
+    toast("Your listing is live 🪃");
+    $("board").scrollIntoView({ behavior: "smooth" });
+  });
+
+  // ---------- Claim / message ----------
+  var currentId = null;
+
+  function summaryHTML(it) {
+    var icon = it.photo ? '<img src="' + esc(it.photo) + '" alt="" />' : (CAT_ICON[it.category] || "📦");
+    var label = it.status === "returned" ? "Returned" : (it.type === "lost" ? "Lost" : "Found");
+    return '<div class="cs-icon">' + icon + "</div><div><strong>" + esc(it.name) + "</strong><span>" +
+      label + " · " + esc(it.location) + " · " + esc(fmtDate(it.date)) + "</span></div>";
+  }
+
+  function openClaim(id) {
+    var it = findItem(id); if (!it) return;
+    currentId = id;
+    $("claimForm").reset();
+    $("claimTitle").textContent = it.type === "found" ? "Claim this item" : "I found this item";
+    $("claimItemSummary").innerHTML = summaryHTML(it);
+    openModal("claimModal");
+  }
+  $("cancelClaim").addEventListener("click", function () { closeModal("claimModal"); });
+  $("cancelClaim2").addEventListener("click", function () { closeModal("claimModal"); });
+
+  $("claimForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var it = findItem(currentId); if (!it) return;
+    var name = $("claimName").value.trim(), msg = $("claimMessage").value.trim();
+    if (!name || !msg) { toast("Please add your name and a message."); return; }
+    it.messages = it.messages || [];
+    it.messages.push({ from: name, text: msg, at: Date.now() });
+    if (!save()) { it.messages.pop(); return; }
+    closeModal("claimModal");
+    render();
+    toast("Message sent to the poster ✉️");
+  });
+
+  // ---------- Messages / mark returned ----------
+  function openMessages(id) {
+    var it = findItem(id); if (!it) return;
+    currentId = id;
+    $("messagesTitle").textContent = "Messages · " + it.name;
+    var msgs = it.messages || [];
+    var html = '<div class="claim-summary">' + summaryHTML(it) + "</div>";
+    html += msgs.length
+      ? msgs.map(function (m) {
+          return '<div class="msg"><div class="msg-head"><strong>' + esc(m.from) + "</strong><span>" + esc(fmtTime(m.at)) + "</span></div><p>" + esc(m.text) + "</p></div>";
+        }).join("")
+      : '<p class="no-msgs">No messages yet. When someone responds to this listing, their message will appear here.</p>';
+    $("messagesList").innerHTML = html;
+    var btn = $("markReturnedBtn");
+    btn.classList.toggle("hidden", it.status === "returned");
+    openModal("messagesModal");
+  }
+  $("closeMessages").addEventListener("click", function () { closeModal("messagesModal"); });
+  $("closeMessages2").addEventListener("click", function () { closeModal("messagesModal"); });
+  $("markReturnedBtn").addEventListener("click", function () {
+    var it = findItem(currentId); if (!it) return;
+    it.status = "returned";
+    save();
+    closeModal("messagesModal");
+    render();
+    toast("Marked as returned — another one comes home! 🎉");
+  });
+
+  $("listings").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b) return;
+    var id = b.getAttribute("data-id");
+    if (b.getAttribute("data-act") === "claim") openClaim(id);
+    else openMessages(id);
+  });
+
+  // ---------- Filters & search ----------
+  function setSeg(type) {
+    document.querySelectorAll(".seg").forEach(function (s) {
+      var on = s.getAttribute("data-type") === type;
+      s.classList.toggle("active", on);
+      s.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  document.querySelectorAll(".seg").forEach(function (s) {
+    s.addEventListener("click", function () {
+      state.type = s.getAttribute("data-type"); setSeg(state.type); render();
+    });
+  });
+  $("categoryFilter").addEventListener("change", function () { state.category = this.value; render(); });
+
+  var searchTimer;
+  $("searchInput").addEventListener("input", function () {
+    var v = this.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      state.query = v; render();
+      if (v.trim()) {
+        var r = $("board").getBoundingClientRect();
+        if (r.top > window.innerHeight * 0.6 || r.bottom < 0) $("board").scrollIntoView({ behavior: "smooth" });
+      }
+    }, 180);
+  });
+  $("searchInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); $("board").scrollIntoView({ behavior: "smooth" }); }
+  });
+
+  $("browseBtn").addEventListener("click", function () { $("board").scrollIntoView({ behavior: "smooth" }); });
+  $("brandLink").addEventListener("click", function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  // ---------- Init ----------
+  setSeg("all");
+  render();
+})();
+  </script>
 
 </body>
 </html>
